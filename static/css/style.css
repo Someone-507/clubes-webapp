@@ -414,3 +414,123 @@
     text-decoration: none;
     text-align: center;
 }
+
+/* Distribución de catálogo, detalle y perfil */
+.app-body {
+    display: block;
+    padding: 32px 24px;
+}
+
+.app-body .catalog-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+/* Encabezado y navegación de las páginas internas. */
+.app-body .catalog-container > header {
+    padding: 28px;
+    margin-bottom: 32px;
+    background: var(--white);
+    border: 1px solid #dce6e4;
+    border-top: 4px solid var(--primary);
+    border-radius: 16px;
+}
+
+.app-body h1 {
+    font-size: clamp(28px, 4vw, 38px);
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.app-body header p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.app-body header a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    margin: 8px 8px 0 0;
+    border: 1px solid #cbdcda;
+    border-radius: 8px;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.app-body header a:hover {
+    background: #eaf4f1;
+}
+
+.app-body a:focus-visible,
+.app-body button:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 4px;
+}
+
+/* Tarjetas y botones con espaciado */
+.app-body .club-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 24px;
+    margin-top: 20px;
+}
+
+.app-body .club-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px;
+    border: 1px solid #dce6e4;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(20, 50, 49, 0.05);
+    overflow-wrap: anywhere;
+}
+
+.app-body .club-card .auth-button {
+    display: flex;
+    min-height: 48px;
+    height: auto;
+    padding: 12px 16px;
+    margin-top: auto;
+    line-height: 1.4;
+}
+
+.app-body .club-card form {
+    margin-top: 12px;
+}
+
+.app-body .club-card form + .auth-button {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid #cbdcda;
+}
+
+.app-body .catalog-container > h2 {
+    margin-bottom: 12px;
+}
+
+/* estados sin clubes */
+.app-body .club-grid > p {
+    grid-column: 1 / -1;
+    padding: 32px;
+    border: 1px dashed #b9cdca;
+    border-radius: 12px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 600px) {
+    .app-body {
+        padding: 20px 16px;
+    }
+
+    .app-body .catalog-container > header,
+    .app-body .club-card {
+        padding: 22px;
+    }
+}

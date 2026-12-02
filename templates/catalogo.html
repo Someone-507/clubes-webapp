@@ -8,7 +8,7 @@
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body class="auth-body">
+<body class="auth-body app-body">
 
     <main class="catalog-container">
         <header>
@@ -21,7 +21,9 @@
 
         {% with mensajes = get_flashed_messages(with_categories=true) %}
             {% for categoria, mensaje in mensajes %}
-                <div class="alert">{{ mensaje }}</div>
+                <div class="alert alert-{{ categoria }}" role="status">
+                    {{ mensaje }}
+                </div>
             {% endfor %}
         {% endwith %}
 
